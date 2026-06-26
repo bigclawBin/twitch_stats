@@ -1,72 +1,73 @@
-# 🟣 StreamScope — Twitch Channel Analytics
+# 🟣 StreamScope — аналитика Twitch-каналов
 
-A deep, fun and beautiful analytics dashboard for **any** Twitch channel. Type a username and get a power score, schedule heatmap, personality type, achievements, roasts, a stream "DNA" fingerprint and a lot more.
+Подробный, весёлый и красивый дашборд статистики для **любого** Twitch-канала. Вводишь ник — получаешь силу канала, тепловую карту расписания, психотип, ачивки, роасты, визуальный «отпечаток» стримов и многое другое.
 
-**The whole "backend" runs in your browser** — it talks to Twitch's public GraphQL API directly (client-side), so there's no server to host. That makes it a perfect static deploy for **Vercel** (or GitHub Pages).
+**Весь «бэкенд» работает в браузере** — данные берутся напрямую из публичного GraphQL Twitch (на стороне клиента), поэтому серверов поднимать не нужно. Это идеальный статический деплой для **Vercel** (или GitHub Pages).
 
 ![Tech](https://img.shields.io/badge/React-18-61dafb) ![Vite](https://img.shields.io/badge/Vite-5-646cff) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6) ![Tailwind](https://img.shields.io/badge/Tailwind-3-38bdf8)
 
 ---
 
-## ✨ What it shows
+## ✨ Что показывает
 
-- **Profile hero** — partner/affiliate badge, account age, live-now indicator, power score
-- **Power Score** — a 0–100 rating across 6 dimensions (consistency, growth, engagement, reach, variety, peak)
-- **Viewer / VOD-views trend**, **weekly activity**, **stream-length histogram**
-- **Schedule heatmap** (7×24) + a **24-hour radial clock** → finds the "prime time"
-- **Games breakdown** (donut + table) and **signature vocabulary** word cloud
-- **Smart insights** — momentum (regression), game-loyalty index (HHI), length↔crowd correlation, next-stream prediction, schedule predictability (entropy)
-- **Personality type** — 16 types (MBTI-style) + a spirit animal
-- **Achievements & XP level**, **vibe meters** (burnout, touch-grass, sleep destroyer, hype)
-- **Roast generator**, **Stream DNA** fingerprint, **contribution calendar**, **records**, and a shareable **Wrapped** card
+- **Профиль-герой** — бейдж партнёра/аффилейта, возраст аккаунта, индикатор «в эфире», сила канала
+- **Сила канала** — рейтинг 0–100 по 6 осям (постоянство, рост, вовлечённость, охват, разнообразие, пик)
+- **Динамика зрителей / просмотров VOD**, **активность по неделям**, **гистограмма длительности**
+- **Тепловая карта расписания** (7×24) + **круглые часы 24ч** → находит «прайм-тайм»
+- **Разбивка по играм** (donut + таблица) и облако **фирменной лексики** из заголовков
+- **Умные инсайты** — моментум (регрессия), индекс верности игре (HHI), корреляция длина↔аудитория, прогноз следующего стрима, предсказуемость расписания (энтропия)
+- **Психотип** — 16 типов (в духе MBTI) + тотемное животное
+- **Ачивки и уровень с XP**, **вайб-метры** (выгорание, «пора на улицу», убийца сна, хайп)
+- **Генератор роастов**, **ДНК стримов**, **календарь года**, **рекорды** и шерабельная карточка **Итогов**
 
-## 🧠 How it works
+## 🧠 Как это работает
 
-The site is 100% client-side. When you search a username it makes a single GraphQL request to
-`https://gql.twitch.tv/gql` (the same endpoint twitch.tv uses) and computes every statistic in the
-browser. If a channel isn't found or the request is blocked, it falls back to a deterministic **demo**
-persona generated from the name, so the dashboard always renders.
+Сайт на 100% клиентский. При поиске ника он делает один GraphQL-запрос на
+`https://gql.twitch.tv/gql` (тот же эндпоинт, что использует сам twitch.tv) и считает всю статистику
+в браузере. Если канал не найден или запрос заблокирован — показывается детерминированная **демо**-персона,
+сгенерированная по нику, так что дашборд всегда заполнен.
 
-> The Client-ID used is Twitch's **public web Client-ID** — the same constant twitch.tv ships to every
-> visitor. It's not a secret and isn't tied to any account. You can override it (Settings ⚙ or
-> `VITE_TWITCH_CLIENT_ID`) with your own.
+> Используется **публичный web-Client-ID** Twitch — та же константа, что twitch.tv отдаёт каждому
+> посетителю. Это не секрет и не привязано к аккаунту. Можно подменить своим (шестерёнка ⚙ или
+> `VITE_TWITCH_CLIENT_ID`).
 
-## 🚀 Run locally
+## 🚀 Запуск локально
 
 ```bash
 npm install
 npm run dev      # → http://localhost:5173
 ```
 
-Build for production:
+Продакшн-сборка:
 
 ```bash
-npm run build    # outputs static files to ./dist
-npm run preview  # serve the production build locally
+npm run build    # статика в ./dist
+npm run preview  # локально посмотреть прод-сборку
 ```
 
-## ▲ Deploy to Vercel
+## ▲ Деплой на Vercel
 
-1. Push this repo to GitHub.
-2. Go to **vercel.com → New Project → Import** your repo.
-3. Vercel auto-detects Vite — just click **Deploy**. (Config is in `vercel.json`.)
+1. Запушить репозиторий на GitHub.
+2. На **vercel.com → New Project → Import** выбрать этот репозиторий.
+3. Vercel сам определит Vite — жмёшь **Deploy** (конфиг уже в `vercel.json`).
 
-No environment variables are required.
+Переменные окружения не нужны.
 
-<sub>Also works on GitHub Pages / Netlify / any static host — the build is just files in `dist/`.</sub>
+<sub>Также работает на GitHub Pages / Netlify / любом статическом хостинге — сборка это просто файлы в `dist/`.</sub>
 
-## 🛠 Tech
+## 🛠 Стек
 
 React 18 · TypeScript · Vite · Tailwind CSS · Recharts · Framer Motion · canvas-confetti.
-Custom-built visualizations for the heatmap, calendar, radial clock and Stream DNA.
+Тепловая карта, календарь, круглые часы и ДНК стримов написаны вручную (своя визуализация на SVG).
 
-## ⚠️ Notes
+## ⚠️ Заметки
 
-- Twitch's public API exposes profile, current stream, VODs (with per-VOD game) and clips. It does **not**
-  expose historical concurrent-viewer time series, so the "viewers over time" chart uses per-VOD view
-  counts as a popularity proxy on live data (clearly labelled). The demo mode simulates full viewer data.
-- Not affiliated with or endorsed by Twitch.
+- Публичный API Twitch отдаёт профиль, текущий стрим, VOD-ы (с игрой у каждого) и клипы. Он **не**
+  отдаёт историю числа зрителей по времени, поэтому на реальных данных график «зрителей по времени»
+  использует просмотры VOD-ов как прокси-метрику популярности (это честно подписано). В демо-режиме
+  данные о зрителях симулируются полностью.
+- Не аффилировано с Twitch и не одобрено им.
 
 ---
 
-Made for fun and for the portfolio. 💜
+Сделано для души и портфолио. 💜
